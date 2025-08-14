@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>StoryWeaver</title>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Merriweather:wght@300;400&display=swap" rel="stylesheet">
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                min-height: 100vh;
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+            }
+            
+            h1 {
+                color: white;
+                text-align: center;
+                font-size: 3.5rem;
+                font-weight: 700;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+                animation: fadeIn 1s ease-out;
+            }
+            
+            .subtitle {
+                color: rgba(255,255,255,0.9);
+                text-align: center;
+                font-size: 1.2rem;
+                font-weight: 300;
+                margin-bottom: 2rem;
+                animation: fadeIn 1s ease-out 0.2s backwards;
+            }
+            
+            form {
+                background: rgba(255,255,255,0.95);
+                padding: 2rem;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                margin-bottom: 2rem;
+                backdrop-filter: blur(10px);
+                animation: slideUp 0.8s ease-out 0.4s backwards;
+            }
+            
+            .form-group {
+                display: flex;
+                gap: 1rem;
+                align-items: center;
+            }
+            
+            label {
+                color: #333;
+                font-weight: 600;
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+                display: block;
+            }
+            
+            input[name="prompt"] {
+                flex: 1;
+                padding: 1rem 1.5rem;
+                border: 2px solid #e0e0e0;
+                border-radius: 50px;
+                font-size: 1rem;
+                font-family: 'Poppins', sans-serif;
+                transition: all 0.3s ease;
+                background: #f8f9fa;
+            }
+            
+            input[name="prompt"]:focus {
+                outline: none;
+                border-color: #667eea;
+                background: white;
+                box-shadow: 0 0 0 4px rgba(102,126,234,0.1);
+            }
+            
+            input[name="prompt"]::placeholder {
+                color: #999;
+            }
+            
+            button[type="submit"] {
+                padding: 1rem 2.5rem;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                border: none;
+                border-radius: 50px;
+                cursor: pointer;
+                font-size: 1rem;
+                font-weight: 600;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+            }
+            
+            button[type="submit"]:hover:not(:disabled) {
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px rgba(102,126,234,0.5);
+            }
+            
+            button[type="submit"]:disabled {
+                opacity: 0.7;
+                cursor: not-allowed;
+            }
+            
+            .result-section {
+                background: rgba(255,255,255,0.95);
+                padding: 2.5rem;
+                border-radius: 20px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                margin-bottom: 2rem;
+                backdrop-filter: blur(10px);
+                animation: fadeIn 0.8s ease-out;
+            }
+            
+            .content-box {
+                padding: 1.5rem;
+                background: linear-gradient(135deg, #f5f7fa 0%, #e9ecef 100%);
+                border-radius: 15px;
+                margin-bottom: 1.5rem;
+                white-space: pre-wrap;
+                word-wrap: break-word;
+                line-height: 1.8;
+                font-family: 'Merriweather', serif;
+                color: #2c3e50;
+                border: 1px solid rgba(0,0,0,0.05);
+            }
+            
+            h2 {
+                color: #2c3e50;
+                margin-bottom: 1rem;
+                font-size: 2rem;
+                font-weight: 600;
+                position: relative;
+                padding-bottom: 0.5rem;
+            }
+            
+            h2:after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 60px;
+                height: 4px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border-radius: 2px;
+            }
+            
+            h3 {
+                color: #34495e;
+                margin-top: 2rem;
+                margin-bottom: 1rem;
+                font-size: 1.3rem;
+                font-weight: 600;
+            }
+            
+            img {
+                display: block;
+                margin: 1.5rem auto;
+                max-width: 100%;
+                border-radius: 15px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                transition: transform 0.3s ease;
+            }
+            
+            img:hover {
+                transform: scale(1.02);
+            }
+            
+            .loading {
+                text-align: center;
+                padding: 3rem;
+                color: white;
+                background: rgba(255,255,255,0.1);
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+            }
+            
+            .loading p {
+                font-size: 1.2rem;
+                margin-bottom: 1rem;
+            }
+            
+            .spinner {
+                width: 50px;
+                height: 50px;
+                margin: 0 auto;
+                border: 3px solid rgba(255,255,255,0.3);
+                border-top-color: white;
+                border-radius: 50%;
+                animation: spin 1s linear infinite;
+            }
+            
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-20px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes slideUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            
+            @media (max-width: 768px) {
+                h1 {
+                    font-size: 2.5rem;
+                }
+                
+                .subtitle {
+                    font-size: 1rem;
+                }
+                
+                .form-group {
+                    flex-direction: column;
+                    align-items: stretch;
+                }
+                
+                input[name="prompt"] {
+                    margin-bottom: 1rem;
+                }
+                
+                button[type="submit"] {
+                    width: 100%;
+                }
+                
+                .result-section {
+                    padding: 1.5rem;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>StoryWeaver</h1>
+            <p class="subtitle">Transform your ideas into captivating stories with AI</p>
+            <form method="post" id="storyForm">{% csrf_token %}
+                <label>What's your story idea?</label>
+                <div class="form-group">
+                    <input name="prompt" required placeholder="Enter your story prompt..." autofocus>
+                    <button type="submit" id="submitBtn">Generate Story</button>
+                </div>
+            </form>
+        
+            <div id="loadingDiv" class="loading" style="display: none;">
+                <p>Generating your story... This may take a moment.</p>
+                <div class="spinner"></div>
+            </div>
+        
+            {% if result %}
+            <div class="result-section">
+                <h2>Your Generated Story</h2>
+                <div class="content-box">{{result.story}}</div>
+                
+                <h3>Character Description</h3>
+                <div class="content-box">{{result.char_desc}}</div>
+                
+                <h3>Background Description</h3>
+                <div class="content-box">{{result.bg_desc}}</div>
+                
+                <h3>Visual Scene</h3>
+                <img src="{{result.combined_url}}" alt="combined image" width="512">
+            </div>
+            {% endif %}
+        
+            <script>
+                document.getElementById('storyForm').addEventListener('submit', function() {
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('submitBtn').textContent = 'Generating...';
+                    document.getElementById('loadingDiv').style.display = 'block';
+                });
+            </script>
+        </div>
+    </body>
+</html>

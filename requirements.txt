@@ -1,0 +1,25 @@
+django==5.0.6
+pillow==10.4.0
+python-dotenv==1.0.1
+
+langchain==0.2.12
+langchain-community==0.2.10
+
+transformers==4.44.2
+diffusers==0.27.2
+huggingface-hub==0.27.0
+langchain-huggingface==0.0.3
+
+# For quantization support
+bitsandbytes==0.41.3
+accelerate==0.24.1
+
+# For image generation
+torch>=2.0.0
+torchvision
+scipy  # Required by some schedulers
+# Note: xformers is optional - install separately if needed
+
+# For background removal
+rembg[gpu]  # Use rembg without [gpu] if no GPU available
+

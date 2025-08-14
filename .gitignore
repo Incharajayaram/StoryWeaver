@@ -1,0 +1,160 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/outputs/
+staticfiles/
+.env
+
+# Model caches
+model_cache/
+models/
+.cache/
+huggingface/
+.huggingface/
+transformers_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Test files
+test_*.py
+tests_*.py
+*_test.py
+*_tests.py
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+tmp/
+temp/
+
+# Log files
+*.log
+logs/
+
+# Batch files (Windows scripts)
+*.bat
+
+# Virtual environment
+venv/
+env/
+ENV/
+.venv/
+
+# PyCharm
+.idea/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# Coverage reports
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+
+# Pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Generated images (but keep the directory structure)
+media/outputs/*.png
+media/outputs/*.jpg
+media/outputs/*.jpeg
+
+# Keep media directory structure
+!media/.gitkeep
+!media/outputs/.gitkeep
+
+# Server logs
+server.log
+access.log
+error.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.sqlite3
+*.db
+
+# Comparison and test scripts
+compare_*.py
+comparison_*.py
+
+# Model weights and checkpoints
+*.pth
+*.pt
+*.bin
+*.safetensors
+*.ckpt
+
+# Hugging Face cache
+~/.cache/huggingface/
+
+# CUDA cache
+.cuda_cache/
+
+# PyTorch cache
+.torch/
+
+# Diffusers cache
+diffusers/
+
+# rembg models
+.u2net/
+rembg/
