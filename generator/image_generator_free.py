@@ -101,84 +101,46 @@ class FreeImageGenerator:
         return image
     
     def combine_images(self, character_img, background_img):
-        """Combine character and background images using advanced compositing"""
-        import tempfile
-        from .image_compositor import composite_character_on_background
+        """Combine character and background images"""
+        # Ensure both images are RGBA
+        bg = background_img.convert('RGBA')
+        char = character_img.convert('RGBA')
         
-        # Save images to temporary files
-        with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as char_tmp:
-            character_img.save(char_tmp.name, 'PNG')
-            char_path = char_tmp.name
+        # Create a mask for the character (simple center crop)
+        mask = Image.new('L', char.size, 0)
+        from PIL import ImageDraw
+        draw = ImageDraw.Draw(mask)
         
-        with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as bg_tmp:
-            background_img.save(bg_tmp.name, 'PNG')
-            bg_path = bg_tmp.name
+        # Create an elliptical mask for the character
+        margin = 50
+        draw.ellipse([margin, margin, char.width-margin, char.height-margin], fill=255)
         
-        with tempfile.NamedTemporaryFile(suffix='.png', delete=False) as out_tmp:
-            output_path = out_tmp.name
+        # Apply feathering to the mask for smoother blending
+        from PIL import ImageFilter
+        mask = mask.filter(ImageFilter.GaussianBlur(10))
         
-        try:
-            # Use advanced compositor with background removal
-            composite_character_on_background(
-                char_path,
-                bg_path,
-                output_path,
-                position=(None, None),  # Auto-center
-                scale=0.35,  # Character is 35% of background width
-                shadow=True,
-                edge_blur=True
-            )
-            
-            # Load result and immediately copy to memory
-            with Image.open(output_path) as img:
-                result = img.copy()
-            
-            # Clean up temp files with retry logic for Windows
-            import time
-            for filepath in [char_path, bg_path, output_path]:
-                for attempt in range(3):
-                    try:
-                        if os.path.exists(filepath):
-                            os.unlink(filepath)
-                        break
-                    except PermissionError:
-                        if attempt < 2:
-                            time.sleep(0.1)  # Wait 100ms before retry
-                        else:
-                            print(f"Warning: Could not delete temp file {filepath}")
-            
-            return result.convert('RGB')
-            
-        except Exception as e:
-            print(f"Advanced compositing failed: {e}")
-            # Fallback to simple compositing
-            
-            # Clean up temp files
-            try:
-                os.unlink(char_path)
-                os.unlink(bg_path)
-                os.unlink(output_path)
-            except:
-                pass
-            
-            # Simple fallback
-            bg = background_img.convert('RGBA')
-            char = character_img.convert('RGBA')
-            
-            # Resize character
-            char_width = int(bg.width * 0.35)
-            char_height = int(char.height * (char_width / char.width))
-            char = char.resize((char_width, char_height), Image.Resampling.LANCZOS)
-            
-            # Position character
-            x_pos = (bg.width - char_width) // 2
-            y_pos = bg.height - char_height - 50
-            
-            # Combine
-            combined = bg.copy()
-            combined.paste(char, (x_pos, y_pos), char)
-            
-            return combined.convert('RGB')
+        # Resize character to fit nicely
+        char_width = int(bg.width * 0.4)
+        char_height = int(char.height * (char_width / char.width))
+        char = char.resize((char_width, char_height), Image.Resampling.LANCZOS)
+        mask = mask.resize((char_width, char_height), Image.Resampling.LANCZOS)
+        
+        # Position character
+        x_pos = (bg.width - char_width) // 2
+        y_pos = bg.height - char_height - 50
+        
+        # Add a subtle shadow
+        shadow = Image.new('RGBA', (char_width, char_height), (0, 0, 0, 80))
+        shadow_mask = mask.filter(ImageFilter.GaussianBlur(15))
+        
+        # Paste shadow first
+        combined = bg.copy()
+        combined.paste(shadow, (x_pos + 10, y_pos + 10), shadow_mask)
+        
+        # Then paste character
+        combined.paste(char, (x_pos, y_pos), mask)
+        
+        return combined.convert('RGB')
     
     def cleanup(self):
         """No cleanup needed for API-based generation"""
